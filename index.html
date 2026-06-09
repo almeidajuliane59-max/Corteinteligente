@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Easy Beauty • Luxury Management</title>
+    <style>
+        :root {
+            --bg-luxo: #fdfdfd; 
+            --linha-sutil: #eaeaea;
+            --borda-fina: #e2e2e6;
+            --texto-principal: #1c1917; 
+            --texto-secundario: #78716c;
+            --branco: #ffffff;
+            
+            /* Gradiente Ouro Cromado */
+            --ouro-cromado: linear-gradient(135deg, #f3e7da 0%, #d4af37 25%, #fbf5e6 50%, #aa7c11 75%, #e6caa3 100%);
+            --ouro-botao: linear-gradient(135deg, #cfac4b 0%, #edd69a 30%, #b88d2f 70%, #916c16 100%);
+            --ouro-claro: #fcf8f2;
+            
+            --sucesso-suave: #166534; 
+            --perigo-suave: #991b1b;
+        }
+        
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        body { 
+            background-color: var(--bg-luxo); 
+            color: var(--texto-principal); 
+            padding-bottom: 60px;
+        }
+        
+        header { 
+            background: var(--branco); 
+            padding: 35px 15px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--linha-sutil); 
+            font-weight: 300; 
+            letter-spacing: 7px; 
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+        header span {
+            font-weight: 700;
+            background: var(--ouro-botao);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        main { padding: 24px 16px; }
+        
+        .card { 
+            background: var(--branco); 
+            border-radius: 16px; 
+            padding: 24px 20px; 
+            margin-bottom: 24px; 
+            border: 1px solid var(--linha-sutil); 
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.03); 
+        }
+        
+        h2 { 
+            font-size: 0.85rem; 
+            margin-bottom: 20px; 
+            color: var(--texto-principal); 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            position: relative;
+            padding-left: 12px;
+        }
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 14px;
+            background: var(--ouro-cromado);
+            border-radius: 2px;
+        }
+        
+        input, select, button, textarea { 
+            width: 100%; 
+            height: 48px; 
+            padding: 0 14px; 
+            border: 1px solid var(--borda-fina); 
+            border-radius: 8px; 
+            font-size: 0.9rem; 
+            background: #fafafa; 
+            color: var(--texto-principal); 
+            outline: none; 
+        }
+        
+        textarea {
+            height: 70px;
+            padding: 10px 14px;
+            resize: none;
+        }
+        
+        input:focus, select:focus, textarea:focus { 
+            border-color: #d4af37; 
+            background: var(--branco); 
+        }
+        
+        input[type="date"] { 
+            background: #fafafa !important; 
+            color: var(--texto-principal) !important;
+        }
+        
+        button.btn-primary { 
+            background: var(--ouro-botao); 
+            color: #2b1f02; 
+            border: none; 
+            font-weight: 700; 
+            cursor: pointer; 
+            letter-spacing: 1.5px; 
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(184, 141, 47, 0.2);
+        }
+        
+        .btn-outline-status {
+            background: var(--branco);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            height: 38px;
+            border-radius: 6px;
+        }
+        
+        .btn-cancelar {
+            background: none;
+            border: 1px solid #fca5a5;
+            color: var(--perigo-suave);
+            width: auto;
+            height: 28px;
+            padding: 0 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 6px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        .agenda-linha { 
+            display: flex; 
+            border-bottom: 1px solid var(--linha-sutil); 
+            min-height: 75px; 
+            align-items: center; 
+        }
+        .agenda-linha:last-child { border-bottom: none; }
+        
+        .col-hora { 
+            width: 60px; 
+            font-size: 0.8rem; 
+            font-weight: 600; 
+            color: var(--texto-secundario); 
+            text-align: left; 
+        }
+        .col-conteudo { flex: 1; padding: 10px 0; }
+        
+        .bloco-agendado { 
+            background: var(--branco); 
+            border: 1px solid var(--borda-fina); 
+            border-left: 4px solid #d4af37;
+            border-image: linear-gradient(to bottom, #cfac4b, #edd69a, #916c16) 1 100%;
+            padding: 16px; 
+            border-radius: 0 10px 10px 0; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+        }
+        .bloco-agendado.concluido { 
+            border-left: 3px solid #cbd5e1;
+            border-image: none;
+            background: #f8fafc; 
+            border-color: var(--linha-sutil); 
+        }
+        
+        .obs-box {
+            background: #fdfdfd;
+            border: 1px dashed var(--borda-fina);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            color: #57534e;
+            line-height: 1.3;
+        }
+        
+        .area-baixa { 
+            background: var(--ouro-claro); 
+            border: 1px dashed rgba(212, 175, 55, 0.3); 
+            padding: 14px; 
+            border-radius: 8px; 
+            margin-top: 6px; 
+        }
+        .area-baixa label { 
+            font-size: 0.7rem; 
+            color: #856404; 
+            display: block; 
+            margin-bottom: 8px; 
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .area-baixa input { 
+            height: 38px; 
+            background: var(--branco) !important; 
+            margin-bottom: 10px; 
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .btn-concluir { 
+            background: #1c1917; 
+            color: #edd69a; 
+            border: 1px solid #cfac4b;
+            height: 36px; 
+            border-radius: 6px; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+            text-transform: uppercase;
+            width: 100%;
+        }
+        
+        .bloco-vago { 
+            color: #d1cbd4; 
+            font-size: 0.8rem; 
+            padding: 14px 4px; 
+            width: 100%; 
+            cursor: pointer; 
+            letter-spacing: 0.5px;
+        }
+        
+        .blur-text { filter: blur(6px); user-select: none; }
+        
+        .tabela-wrapper { width: 100%; overflow-x: auto; margin-top: 5px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { 
+            background: #fafafa; 
+            color: var(--texto-secundario); 
+            padding: 14px 10px; 
+            font-weight: 600; 
+            border-bottom: 1px solid var(--borda-fina); 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            text-align: left;
+        }
+        td { padding: 16px 10px; border-bottom: 1px solid var(--linha-sutil); color: var(--texto-principal); }
+
+        /* Banner de Alerta de Feriado */
+        .feriado-banner {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-left: 4px solid var(--perigo-suave);
+            color: var(--perigo-suave);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>Easy <span>Beauty</span></header>
+
+    <main>
+        <!-- 1. AGENDA DO DIA -->
+        <div class="card">
+            <h2>Visualizar Agenda</h2>
+            <input type="date" id="data-agenda" onchange="renderizarTudo()" style="margin-bottom: 12px;">
+            
+            <!-- Banner Alerta de Feriado Inteligente -->
+            <div id="aviso-feriado" class="feriado-banner"></div>
+            
+            <div style="display:flex; gap:10px; margin-bottom:18px;">
+                <button class="btn-outline-status" onclick="setStatusDia('aberto')" style="color:var(--sucesso-suave); border:1px solid #bbf7d0; flex:1;">Abrir Salão</button>
+                <button class="btn-outline-status" onclick="setStatusDia('fechado')" style="color:var(--perigo-suave); border:1px solid #fecaca; flex:1;">Fechar Salão</button>
+            </div>
+            
+            <div style="margin-bottom: 16px; font-size: 0.8rem; color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.5px;">
+                Status de Hoje: <strong id="badge-status" style="font-weight: 700;">Aberto</strong>
+            </div>
+            <div id="grade-agenda" style="background:var(--branco);"></div>
+        </div>
+
+        <!-- 2. NOVO AGENDAMENTO -->
+        <div id="secao-agendar" class="card">
+            <h2>(+) Agendar Cliente</h2>
+            <input type="text" id="agend-cliente" placeholder="Nome Completo da Cliente" style="margin-bottom:12px;">
+            
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <input type="date" id="agend-data" style="flex: 1.2;">
+                <select id="agend-hora" style="flex: 0.8;"></select>
+            </div>
+            
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <input type="text" placeholder="Design / Procedimento" id="p-nome-padrao" style="flex: 1.5;">
+                <input type="number" placeholder="Valor R$" id="p-cob-padrao" style="flex: 1;">
+            </div>
+
+            <textarea id="agend-obs" placeholder="Observações / Restrições / Extras (ex: Alérgica a Hena, Prefere café sem açúcar, combo cílios + sobrancelha)"></textarea>
+            
+            <button class="btn-primary" onclick="salvarAgendamento()" style="margin-top:14px;">Confirmar Agendamento</button>
+        </div>
+
+        <!-- 3. FINANCEIRO -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2>[$] Receita Líquida</h2>
+                <button onclick="toggleOlho()" style="width:auto; height:28px; background:none; border:1px solid var(--borda-fina); border-radius:6px; font-size:0.7rem; padding: 0 10px; color: var(--texto-secundario); text-transform:uppercase;" id="btn-olho">Ocultar</button>
+            </div>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size: 0.9rem;">
+                <span style="color: var(--texto-secundario);">Faturamento Hoje:</span>
+                <strong id="f-dia" class="valor-olho" style="color:var(--texto-principal); font-weight:600;">R$ 0,00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:14px; padding-top: 10px; border-top:1px solid var(--linha-sutil); font-size: 0.9rem;">
+                <span style="color: var(--texto-secundario);">Faturamento Mês:</span>
+                <strong id="f-mes" class="valor-olho" style="color:var(--texto-principal); font-weight:600;">R$ 0,00</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px; padding-top: 10px; border-top:1px solid var(--linha-sutil); font-size: 0.9rem;">
+                <span style="color: var(--texto-secundario);">Despesas Mensais:</span>
+                <strong id="f-desp" class="valor-olho" style="color:var(--perigo-suave); font-weight:500;">R$ 0,00</strong>
+            </div>
+
+            <div style="border-top: 1px solid var(--borda-fina); padding-top:20px; margin-top:10px;">
+                <h3 style="font-size:0.75rem; margin-bottom:14px; color:var(--texto-secundario); text-transform: uppercase; font-weight:600;">Lançar Saída / Custos</h3>
+                <input type="text" id="desp-nome" placeholder="Descrição do Custo" style="margin-bottom:12px;">
+                <div style="display: flex; gap:12px; margin-bottom:14px;">
+                    <input type="number" id="desp-valor" placeholder="Valor R$" style="flex:1;">
+                    <input type="date" id="desp-data" style="flex:1.2;">
+                </div>
+                <button class="btn-primary" onclick="salvarDespesa()" style="background:var(--texto-secundario); color: white; box-shadow: none;">Registrar Saída</button>
+            </div>
+        </div>
+
+        <!-- 4. COMPARATIVO HISTÓRICO -->
+        <div class="card">
+            <h2>[#] Balanço Mensal</h2>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Período</th>
+                            <th>Entradas</th>
+                            <th>Saídas</th>
+                            <th>Líquido</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela" class="valor-olho">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Algoritmo de Cálculo Automático de Feriados Nacionais (Válido de 2026 até 2030) ---
+        function calcularPascoa(ano) {
+            let f = Math.floor,
+                a = ano % 19,
+                b = f(ano / 100),
+                c = ano % 100,
+                d = f(b / 4),
+                e = b % 4,
+                g = f((8 * b + 13) / 25),
+                h = (19 * a + b - d - g + 15) % 30,
+                i = f(c / 4),
+                k = c % 4,
+                l = (32 + 2 * e + 2 * i - h - k) % 7,
+                m = f((a + 11 * h + 22 * l) / 451),
+                mes = f((h + l - 7 * m + 114) / 31),
+                dia = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(ano, mes - 1, dia);
+        }
+
+        function obterFeriadosPorAno(ano) {
+            let pascoa = calcularPascoa(ano);
+            let carnaval = new Date(pascoa); carnaval.setDate(pascoa.getDate() - 47);
+            let sextaSanta = new Date(pascoa); sextaSanta.setDate(pascoa.getDate() - 2);
+            let corpusChristi = new Date(pascoa); corpusChristi.setDate(pascoa.getDate() + 60);
+
+            return {
+                [`${ano}-01-01`]: "Confraternização Universal (Ano Novo)",
+                [`${ano}-04-21`]: "Tiradentes",
+                [`${ano}-05-01`]: "Dia do Trabalhador",
+                [`${ano}-09-07`]: "Independência do Brasil",
+                [`${ano}-10-12`]: "Nossa Sra. Aparecida",
+                [`${ano}-11-02`]: "Finados",
+                [`${ano}-11-15`]: "Proclamação da República",
+                [`${ano}-11-20`]: "Dia de Zumbi e da Consciência Negra",
+                [`${ano}-12-25`]: "Natal",
+                [carnaval.toISOString().split('T')[0]]: "Carnaval",
+                [sextaSanta.toISOString().split('T')[0]]: "Sexta-feira Santa",
+                [corpusChristi.toISOString().split('T')[0]]: "Corpus Christi"
+            };
+        }
+
+        // Gera e centraliza o banco de feriados (2026 até 2030)
+        let feriadosOficiais = {};
+        for (let y = 2026; y <= 2030; y++) {
+            Object.assign(feriadosOficiais, obterFeriadosPorAno(y));
+        }
+
+        // --- Gerenciamento Interno de Dados e Interface ---
+        let db;
+        function inicializarArmazenamento() {
+            try {
+                let dados = localStorage.getItem('easy_beauty_db');
+                db = dados ? JSON.parse(dados) : null;
+            } catch (e) { db = null; }
+
+            if (!db) {
+                db = window.backupDB || { agends: [], despesas: [], status: {}, olho: false };
+                window.backupDB = db;
+            }
+        }
+
+        function salvarDB() {
+            try {
+                localStorage.setItem('easy_beauty_db', JSON.stringify(db));
+            } catch(e) { window.backupDB = db; }
+        }
+
+        function pegarDataHoje() {
+            let agora = new Date();
+            let ano = agora.getFullYear();
+            let mes = String(agora.getMonth() + 1).padStart(2, '0');
+            let dia = String(agora.getDate()).padStart(2, '0');
+            return ano + '-' + mes + '-' + dia;
+        }
+
+        window.onload = function() {
+            inicializarArmazenamento();
+            let hoje = pegarDataHoje();
+            
+            if(document.getElementById('data-agenda')) document.getElementById('data-agenda').value = hoje;
+            if(document.getElementById('agend-data')) document.getElementById('agend-data').value = hoje;
+            if(document.getElementById('desp-data')) document.getElementById('desp-data').value = hoje;
+
+            let seletorHora = document.getElementById('agend-hora');
+            if (seletorHora) {
+                seletorHora.innerHTML = '';
+                for (let h = 7; h <= 19; h++) {
+                    let horaStr = h < 10 ? "0" + h : h;
+                    let opt1 = document.createElement('option');
+                    opt1.value = horaStr + ":00"; opt1.innerText = horaStr + ":00";
+                    seletorHora.appendChild(opt1);
+                    
+                    let opt2 = document.createElement('option');
+                    opt2.value = horaStr + ":30"; opt2.innerText = horaStr + ":30";
+                    seletorHora.appendChild(opt2);
+                }
+            }
+            renderizarTudo();
+        }
+
+        function abrirAgendamentoRapido(hora) {
+            document.getElementById('agend-data').value = document.getElementById('data-agenda').value;
+            document.getElementById('agend-hora').value = hora;
+            document.getElementById('secao-agendar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setStatusDia(status) {
+            let dataSel = document.getElementById('data-agenda').value || pegarDataHoje();
+            db.status[dataSel] = status;
+            salvarDB();
+            renderizarTudo();
+        }
+
+        function excluirAgendamento(id) {
+            if(confirm("Deseja realmente cancelar/excluir este agendamento?")) {
+                db.agends = db.agends.filter(a => a.id !== id);
+                salvarDB();
+                renderizarTudo();
+            }
+        }
+
+        function verificarFeriado(data) {
+            let banner = document.getElementById('aviso-feriado');
+            if(!banner) return;
+            if(feriadosOficiais[data]) {
+                banner.innerText = `✨ Feriado Nacional: ${feriadosOficiais[data]}`;
+                banner.style.display = "block";
+            } else {
+                banner.style.display = "none";
+            }
+        }
+
+        function renderizarTudo() {
+            let dataSel = document.getElementById('data-agenda').value || pegarDataHoje();
+            let grade = document.getElementById('grade-agenda');
+            let badge = document.getElementById('badge-status');
+            
+            if(!grade) return;
+            grade.innerHTML = '';
+            
+            verificarFeriado(dataSel);
+            
+            let s = db.status[dataSel] || "Aberto";
+            if (badge) {
+                badge.innerText = s === 'fechado' ? 'Fechado' : 'Aberto';
+                badge.style.color = s === 'fechado' ? 'var(--perigo-suave)' : 'var(--sucesso-suave)';
+            }
+
+            for (let h = 7; h <= 19; h++) {
+                let horaCorrente = h < 10 ? "0" + h : h;
+                
+                [":00", ":30"].forEach(m => {
+                    let horaCompleta = horaCorrente + m;
+                    let ag = db.agends.find(a => a.data === dataSel && a.hora === horaCompleta);
+                    let conteudoHtml = '';
+                    
+                    if(ag) {
+                        let textoObs = ag.obs ? ag.obs.trim() : '';
+                        let blocoObsHtml = textoObs !== '' ? `<div class="obs-box"><strong>Obs:</strong> ${textoObs}</div>` : '';
+
+                        if (!ag.fim) {
+                            conteudoHtml = `
+                                <div class="bloco-agendado">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                        <div>
+                                            <strong style="font-size: 0.95rem; color: var(--texto-principal); font-weight:600;">${ag.cliente}</strong>
+                                            <span style="font-size:0.75rem; color:var(--texto-secundario); display:block; margin-top:3px;">${ag.procNome}</span>
+                                        </div>
+                                        <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                                            <span style="font-size:0.9rem; font-weight:600; color: var(--texto-principal)">R$ ${parseFloat(ag.procCob).toFixed(2)}</span>
+                                            <button class="btn-cancelar" onclick="excluirAgendamento('${ag.id}')">Excluir</button>
+                                        </div>
+                                    </div>
+                                    ${blocoObsHtml}
+                                    <div class="area-baixa">
+                                        <label>Dedução de Taxas (Líquido):</label>
+                                        <input type="number" id="liq-${ag.id}" value="${ag.procCob}">
+                                        <button class="btn-concluir" onclick="concluirServico('${ag.id}')">Confirmar e Finalizar</button>
+                                    </div>
+                                </div>`;
+                        } else {
+                            conteudoHtml = `
+                                <div class="bloco-agendado concluido">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong style="font-size: 0.9rem; color: var(--texto-secundario); text-decoration: line-through; font-weight:400;">${ag.cliente}</strong>
+                                            <span style="font-size:0.75rem; color:#94a3b8; display:block;">${ag.procNome}</span>
+                                            <span style="font-size:0.7rem; color:#94a3b8; display:block; margin-top: 3px;">Cobrado: R$ ${parseFloat(ag.procCob).toFixed(2)}</span>
+                                        </div>
+                                        <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                                            <span style="color:#d4af37; font-size:0.7rem; font-weight:700; display:block; letter-spacing:0.5px;">CONCLUÍDO</span>
+                                            <span style="font-size:0.9rem; font-weight:600; color: var(--sucesso-suave)">R$ ${parseFloat(ag.procRecebido).toFixed(2)}</span>
+                                            <button class="btn-cancelar" onclick="excluirAgendamento('${ag.id}')" style="height:22px; font-size:0.6rem;">Remover</button>
+                                        </div>
+                                    </div>
+                                    ${blocoObsHtml}
+                                </div>`;
+                        }
+                    } else {
+                        conteudoHtml = `<div class="bloco-vago" onclick="abrirAgendamentoRapido('${horaCompleta}')">+ Adicionar Horário</div>`;
+                    }
+                    
+                    grade.innerHTML += `<div class="agenda-linha"><div class="col-hora">${horaCompleta}</div><div class="col-conteudo">${conteudoHtml}</div></div>`;
+                });
+            }
+            calcularFinanceiro();
+        }
+
+        function salvarAgendamento() {
+            let cliente = document.getElementById('agend-cliente').value;
+            let data = document.getElementById('agend-data').value;
+            let hora = document.getElementById('agend-hora').value;
+            let procNome = document.getElementById('p-nome-padrao').value;
+            let procCob = document.getElementById('p-cob-padrao').value;
+            let obs = document.getElementById('agend-obs').value;
+
+            if(!cliente || !data || !hora || !procNome || !procCob) { alert('Preencha todos os campos obrigatórios.'); return; }
+            if(db.agends.some(a => a.data === data && a.hora === hora)) { alert('Horário já ocupado.'); return; }
+
+            db.agends.push({ 
+                id: Date.now().toString(), 
+                cliente, data, hora, procNome, 
+                procCob: parseFloat(procCob), 
+                procRecebido: parseFloat(procCob),
+                obs: obs, fim: false 
+            });
+            salvarDB();
+
+            document.getElementById('agend-cliente').value = '';
+            document.getElementById('p-nome-padrao').value = '';
+            document.getElementById('p-cob-padrao').value = '';
+            document.getElementById('agend-obs').value = '';
+            
+            renderizarTudo();
+        }
+
+        function concluirServico(id) {
+            let item = db.agends.find(a => a.id === id);
+            let valorInputLiquido = document.getElementById('liq-' + id).value;
+            
+            if(item && valorInputLiquido) { 
+                item.procRecebido = parseFloat(valorInputLiquido);
+                item.fim = true; 
+                salvarDB(); 
+                renderizarTudo(); 
+            }
+        }
+
+        function salvarDespesa() {
+            let nome = document.getElementById('desp-nome').value;
+            let valor = document.getElementById('desp-valor').value;
+            let data = document.getElementById('desp-data').value;
+
+            if(!nome || !valor || !data) { return; }
+
+            db.despesas.push({ id: Date.now().toString(), nome, valor: parseFloat(valor), data });
+            salvarDB();
+
+            document.getElementById('desp-nome').value = '';
+            document.getElementById('desp-valor').value = '';
+            renderizarTudo();
+        }
+
+        function calcularFinanceiro() {
+            let hoje = document.getElementById('data-agenda').value || pegarDataHoje();
+            let mesCorrente = hoje.substring(0, 7);
+
+            let fatDia = db.agends.filter(a => a.data === hoje && a.fim).reduce((acc, a) => acc + a.procRecebido, 0);
+            let fatMes = db.agends.filter(a => a.data.startsWith(mesCorrente) && a.fim).reduce((acc, a) => acc + a.procRecebido, 0);
+            let despMes = db.despesas.filter(d => d.data.startsWith(mesCorrente)).reduce((acc, d) => acc + d.valor, 0);
+
+            if(document.getElementById('f-dia')) document.getElementById('f-dia').innerText = `R$ ${fatDia.toFixed(2)}`;
+            if(document.getElementById('f-mes')) document.getElementById('f-mes').innerText = `R$ ${fatMes.toFixed(2)}`;
+            if(document.getElementById('f-desp')) document.getElementById('f-desp').innerText = `R$ ${despMes.toFixed(2)}`;
+
+            let resumoMeses = {};
+            db.agends.filter(a => a.fim).forEach(a => {
+                let m = a.data.substring(0, 7);
+                if(!resumoMeses[m]) resumoMeses[m] = { e: 0, s: 0 };
+                resumoMeses[m].e += a.procRecebido;
+            });
+            db.despesas.forEach(d => {
+                let m = d.data.substring(0, 7);
+                if(!resumoMeses[m]) resumoMeses[m] = { e: 0, s: 0 };
+                resumoMeses[m].s += d.valor;
+            });
+
+            let tabela = document.getElementById('corpo-tabela');
+            if(!tabela) return;
+            tabela.innerHTML = '';
+            let mesesOrdenados = Object.keys(resumoMeses).sort((a,b) => b.localeCompare(a));
+
+            if(mesesOrdenados.length === 0) {
+                tabela.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--texto-secundario); font-size:0.8rem; padding: 20px 0;">Nenhuma movimentação registrada</td></tr>`;
+            } else {
+                mesesOrdenados.forEach(m => {
+                    let liq = resumoMeses[m].e - resumoMeses[m].s;
+                    let p = m.split('-');
+                    tabela.innerHTML += `
+                        <tr>
+                            <td style="font-weight:600;">${p[1]}/${p[0]}</td>
+                            <td>R$ ${resumoMeses[m].e.toFixed(2)}</td>
+                            <td style="color:var(--perigo-suave)">R$ ${resumoMeses[m].s.toFixed(2)}</td>
+                            <td style="font-weight:600; color:${liq >= 0 ? 'var(--texto-principal)' : 'var(--perigo-suave)'}">R$ ${liq.toFixed(2)}</td>
+                        </tr>`;
+                });
+            }
+            aplicarOlho();
+        }
+
+        function toggleOlho() {
+            db.olho = !db.olho;
+            salvarDB();
+            aplicarOlho();
+        }
+
+        function aplicarOlho() {
+            let btn = document.getElementById('btn-olho');
+            let elements = document.querySelectorAll('.valor-olho');
+            if(!btn) return;
+            if(db.olho) {
+                btn.innerText = "Mostrar";
+                elements.forEach(el => el.classList.add('blur-text'));
+            } else {
+                btn.innerText = "Ocultar";
+                elements.forEach(el => el.classList.remove('blur-text'));
+            }
+        }
+    </script>
+</body>
+</html>
